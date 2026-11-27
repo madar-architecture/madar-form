@@ -1,0 +1,1002 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>تسعير مبدئي للتشطيبات</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#ECEEED; --surface:#FFFFFF; --ink:#1E2B2F; --muted:#66727A; --line:#D3D8D7;
+  --accent:#9C7426; --accent-ink:#FFFFFF; --accent-soft:#F3EBD9; --chip:#F5F6F6;
+  --bar1:#1E2B2F; --bar2:#9C7426; --bar3:#7C8E8A; --bar4:#C9B88F;
+  --go:#2E7D5B; --go-soft:#E3F1EA;
+  color-scheme: light;
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#121819; --surface:#1B2326; --ink:#E6EBEB; --muted:#9AA6AB; --line:#2E393C;
+    --accent:#D2A955; --accent-ink:#1B1608; --accent-soft:#2D2617; --chip:#222C2F;
+    --bar1:#E6EBEB; --bar2:#D2A955; --bar3:#7FA39B; --bar4:#8C7A52;
+    --go:#6CC79C; --go-soft:#16302A;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#121819; --surface:#1B2326; --ink:#E6EBEB; --muted:#9AA6AB; --line:#2E393C;
+  --accent:#D2A955; --accent-ink:#1B1608; --accent-soft:#2D2617; --chip:#222C2F;
+  --bar1:#E6EBEB; --bar2:#D2A955; --bar3:#7FA39B; --bar4:#8C7A52;
+  --go:#6CC79C; --go-soft:#16302A;
+  color-scheme: dark;
+}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:"IBM Plex Sans Arabic",Tahoma,"Segoe UI",Arial,sans-serif;font-size:16px;line-height:1.6}
+.wrap{max-width:1040px;margin:0 auto;padding:20px 16px 40px;display:grid;gap:20px}
+@media (min-width:860px){.wrap{grid-template-columns:1fr 400px;align-items:start;padding-top:32px}}
+header{grid-column:1/-1;display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}
+h1{font-size:1.5rem;margin:0;font-weight:700}
+header p{margin:0;color:var(--muted);font-size:.92rem}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px}
+fieldset{border:0;margin:0 0 20px;padding:0}
+fieldset:last-child{margin-bottom:0}
+legend{font-weight:600;font-size:.95rem;margin-bottom:8px;padding:0}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips input{position:absolute;opacity:0;pointer-events:none}
+.chips label{cursor:pointer;padding:9px 14px;border-radius:999px;background:var(--chip);border:1px solid var(--line);
+  font-size:.95rem;user-select:none;transition:background .15s,border-color .15s}
+.chips input:checked + label{background:var(--ink);color:var(--surface);border-color:var(--ink)}
+.chips input:focus-visible + label{outline:3px solid var(--accent);outline-offset:2px}
+.chips input:disabled + label{opacity:.35;cursor:not-allowed}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+input[type=number]{font:inherit;font-size:1.25rem;font-weight:600;width:130px;padding:8px 12px;border-radius:10px;
+  border:1px solid var(--line);background:var(--chip);color:var(--ink);text-align:center}
+input[type=number]:focus-visible{outline:3px solid var(--accent);outline-offset:1px}
+.unit{color:var(--muted)}
+.quick{display:flex;gap:6px;flex-wrap:wrap}
+.quick button{font:inherit;font-size:.85rem;padding:5px 10px;border-radius:8px;border:1px dashed var(--line);
+  background:transparent;color:var(--muted);cursor:pointer}
+.stepper{display:inline-flex;align-items:center;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.stepper button{font:inherit;font-size:1.3rem;width:44px;height:44px;border:0;background:var(--chip);color:var(--ink);cursor:pointer}
+.stepper output{min-width:48px;text-align:center;font-size:1.2rem;font-weight:600}
+.hint{font-size:.82rem;color:var(--muted);margin-top:6px}
+.toggles label{display:flex;align-items:center;gap:10px;padding:8px 0;cursor:pointer}
+.toggles input{width:20px;height:20px;accent-color:var(--accent)}
+button:focus-visible,.quick button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+
+/* Result */
+.result{position:sticky;top:calc(16px + env(safe-area-inset-top,0px))}
+.result .label{color:var(--muted);font-size:.9rem;margin:0}
+.big{font-size:2.6rem;font-weight:700;line-height:1.15;margin:4px 0 2px;letter-spacing:-.5px}
+.big .sep{color:var(--accent);padding:0 6px;font-weight:500}
+.cur{font-size:1rem;color:var(--muted);font-weight:500}
+.perm{margin:6px 0 16px;color:var(--muted);font-size:.95rem}
+.perm b{color:var(--ink)}
+.stack{display:flex;height:12px;border-radius:6px;overflow:hidden;background:var(--chip);margin-bottom:10px}
+.stack span{display:block;height:100%;transition:width .3s}
+.legend{display:grid;gap:4px;font-size:.9rem;margin-bottom:16px}
+.legend div{display:flex;justify-content:space-between;gap:10px}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-inline-end:8px;vertical-align:middle}
+.legend .v{color:var(--muted);direction:ltr;unicode-bidi:isolate}
+.note{background:var(--accent-soft);border-radius:10px;padding:10px 12px;font-size:.86rem;margin-bottom:14px}
+.note b{display:block;margin-bottom:2px}
+.actions{display:flex;gap:8px;flex-wrap:wrap}
+#savings label{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:6px 0}
+#savings .hint{margin:0}
+.saved{margin:10px 0 0}
+#saveBox{margin-top:14px;border-top:1px solid var(--line);padding-top:12px}
+#saveBox summary{color:var(--ink);font-weight:600}
+.toggles.compact{display:flex;gap:16px;flex-wrap:wrap;margin-top:6px}
+.btn{font:inherit;font-weight:600;padding:11px 16px;border-radius:10px;border:0;cursor:pointer;background:var(--accent);color:var(--accent-ink)}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.toast{font-size:.85rem;color:var(--accent);min-height:1.3em;margin-top:6px}
+.verdict{border-radius:12px;padding:14px;margin-bottom:16px;border:1px solid var(--line);background:var(--chip)}
+.verdict h2{margin:0 0 4px;font-size:1.3rem}
+.verdict p{margin:0;font-size:.9rem;color:var(--muted)}
+.verdict.go{background:var(--go-soft);border-color:var(--go)}
+.verdict.go h2{color:var(--go)}
+.verdict.wait{background:var(--accent-soft);border-color:var(--accent)}
+.verdict.wait h2{color:var(--accent)}
+details.more summary{cursor:pointer;color:var(--muted);font-size:.9rem;margin-bottom:8px}
+
+/* Settings */
+details.settings{grid-column:1/-1}
+details.settings summary{cursor:pointer;font-weight:600;padding:4px 0}
+.tablewrap{overflow-x:auto;margin-top:12px}
+table{border-collapse:collapse;width:100%;min-width:560px;font-size:.9rem}
+th,td{border-bottom:1px solid var(--line);padding:8px 6px;text-align:right}
+th{color:var(--muted);font-weight:500}
+td input{width:84px;font:inherit;font-size:.9rem;padding:5px 6px;border-radius:6px;border:1px solid var(--line);background:var(--chip);color:var(--ink);text-align:center}
+.range{display:flex;gap:4px;align-items:center}
+@media (prefers-reduced-motion: reduce){*{transition:none!important}}
+
+/* Quote */
+:root{--paper:#FFFFFF;--paper-ink:#1E2B2F;--paper-muted:#5E6A70;--paper-line:#D9DDDC;--paper-accent:#8A6620;--paper-soft:#F4EFE3}
+#quote{display:none;max-width:820px;margin:0 auto;padding:16px}
+body.quote-mode .wrap{display:none}
+body.quote-mode #quote{display:block}
+.quote-bar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.quote-bar .hint{flex-basis:100%;margin:0}
+#quoteDoc{background:var(--paper);color:var(--paper-ink);border-radius:10px;padding:28px 30px;border:1px solid var(--paper-line);font-size:.92rem;line-height:1.55}
+.q-head{display:flex;justify-content:space-between;gap:16px;border-bottom:2px solid var(--paper-accent);padding-bottom:12px;margin-bottom:14px;flex-wrap:wrap}
+.q-brand{font-size:1.6rem;font-weight:700;color:var(--paper-accent)}
+.q-sub{color:var(--paper-muted);font-size:.85rem}
+.q-meta{text-align:left;font-size:.85rem;color:var(--paper-muted)}
+.q-title{font-size:1.15rem;font-weight:700;color:var(--paper-ink)}
+.q-client{display:grid;grid-template-columns:1fr 1fr;gap:6px 16px;background:var(--paper-soft);border-radius:8px;padding:10px 12px;margin-bottom:6px}
+.q-client .wide{grid-column:1/-1}
+.q-client span{color:var(--paper-muted);margin-inline-end:8px}
+#quoteDoc h3{font-size:1rem;margin:14px 0 6px;color:var(--paper-accent)}
+.q-tbl{width:100%;min-width:0;border-collapse:collapse;font-size:.9rem}
+.q-tbl th,.q-tbl td{border-bottom:1px solid var(--paper-line);padding:6px 8px;text-align:right;color:var(--paper-ink)}
+.q-tbl th{width:34%;font-weight:500;color:var(--paper-muted)}
+.q-cost th{width:auto}
+.q-cost td:nth-child(n+2),.q-cost th:nth-child(n+2){text-align:left;direction:ltr}
+.q-total td{font-weight:700;background:var(--paper-soft);border-bottom:0}
+.q-p{margin:0}
+/* قياس الكوتيشن بنفس مقاسات الطباعة عشان يتصغر ويفضل صفحة واحدة */
+#quoteDoc.q-capture{width:760px;max-width:none;border:0;border-radius:0;padding:24px 28px;background:#fff;color:#1E2B2F}
+#quoteDoc.q-measure{width:190mm;border:0;padding:0;font-size:9.5pt;line-height:1.45;position:absolute;left:-9999px;top:0;zoom:1}
+#quoteDoc.q-measure h3{margin:9px 0 4px}
+.q-measure .q-tbl th,.q-measure .q-tbl td{padding:3px 6px}
+.q-measure .q-head{padding-bottom:8px;margin-bottom:10px}
+.q-measure .q-client{padding:7px 10px}
+.q-measure .q-foot{margin-top:10px;padding-top:6px}
+.plans{width:100%;border-collapse:collapse;font-size:.88rem;margin:4px 0 14px}
+.plans th,.plans td{padding:6px 4px;border-bottom:1px solid var(--line);text-align:right}
+.plans th{color:var(--muted);font-weight:500}
+.plans td.n{direction:ltr;text-align:left;unicode-bidi:isolate}
+.plansIn{width:100%;border-collapse:collapse;font-size:.9rem}
+.plansIn th,.plansIn td{padding:5px 4px;text-align:right;border-bottom:1px solid var(--line)}
+.plansIn th{color:var(--muted);font-weight:500}
+.plansIn input{width:64px;font:inherit;padding:6px;border-radius:8px;border:1px solid var(--line);background:var(--chip);color:var(--ink);text-align:center}
+.q-price{font-size:1.05rem;margin:2px 0 8px}
+.q-price b{font-size:1.35rem;color:var(--paper-accent)}
+.q-price span{color:var(--paper-muted);font-size:.85rem}
+.ltr{direction:ltr;unicode-bidi:isolate;display:inline-block}
+.q-notes{margin:0;padding-inline-start:18px}
+.q-notes li{margin-bottom:3px}
+.q-foot{margin-top:16px;border-top:1px solid var(--paper-line);padding-top:10px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:.85rem;color:var(--paper-muted)}
+.client input,.client select{font:inherit;width:100%;padding:9px 12px;border-radius:10px;border:1px solid var(--line);background:var(--chip);color:var(--ink);margin-bottom:8px}
+.client input:focus-visible,.client select:focus-visible{outline:3px solid var(--accent);outline-offset:1px}
+@media print{
+  @page{size:A4;margin:10mm}
+  :root{padding:0!important}
+  body{background:#fff}
+  .wrap,.quote-bar{display:none!important}
+  #quote{display:block!important;padding:0;max-width:none}
+  #quoteDoc{border:0;padding:0;font-size:9.5pt;line-height:1.45}
+  #quoteDoc h3{margin:9px 0 4px}
+  .q-tbl th,.q-tbl td{padding:3px 6px}
+  .q-head{padding-bottom:8px;margin-bottom:10px}
+  .q-client{padding:7px 10px}
+  .q-foot{margin-top:10px;padding-top:6px}
+  #quoteDoc{zoom:var(--qscale,1)}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>تسعير مبدئي للتشطيبات</h1>
+    <p>رينج تقريبي أثناء المكالمة. السعر النهائي بعد المعاينة والمقايسة.</p>
+  </header>
+
+  <form class="panel" id="f" onsubmit="return false">
+    <fieldset>
+      <legend>نوع الوحدة</legend>
+      <div class="chips" data-name="type"></div>
+    </fieldset>
+
+    <fieldset>
+      <legend>المحافظة</legend>
+      <div class="chips" data-name="region"></div>
+    </fieldset>
+
+    <fieldset>
+      <legend>مكان الوحدة</legend>
+      <div class="chips" data-name="site"></div>
+    </fieldset>
+
+    <fieldset id="unitsBox" hidden>
+      <legend>عدد الشقق</legend>
+      <div class="stepper">
+        <button type="button" id="uMinus" aria-label="أقل">−</button>
+        <output id="units">2</output>
+        <button type="button" id="uPlus" aria-label="أكتر">+</button>
+      </div>
+      <div class="hint">المساحة والحمامات تحت للشقة الواحدة. الواجهة والمدخل والسلم والروف محسوبين 20% مبدئيًا ولازم معاينة.</div>
+    </fieldset>
+
+    <fieldset id="floorBox">
+      <legend>الدور</legend>
+      <div class="chips" data-name="floor"></div>
+      <div class="toggles"><label><input type="checkbox" id="pent"> آخر دور وليه روف (بنتهاوس)</label></div>
+    </fieldset>
+
+    <fieldset>
+      <legend id="areaLabel">المساحة</legend>
+      <div class="row">
+        <input type="number" id="area" min="20" max="5000" step="5" value="150" inputmode="numeric" aria-label="المساحة بالمتر المربع">
+        <span class="unit">متر مربع</span>
+      </div>
+      <div class="quick" style="margin-top:8px">
+        <button type="button" data-area="100">100</button>
+        <button type="button" data-area="130">130</button>
+        <button type="button" data-area="170">170</button>
+        <button type="button" data-area="220">220</button>
+        <button type="button" data-area="300">300</button>
+        <button type="button" data-area="450">450</button>
+      </div>
+    </fieldset>
+
+    <fieldset id="extBox" hidden>
+      <legend>مساحة خارجية: روف / جنينة / لاندسكيب</legend>
+      <div class="row">
+        <input type="number" id="ext" min="0" step="10" placeholder="0" inputmode="numeric" aria-label="المساحة الخارجية بالمتر المربع">
+        <span class="unit">متر مربع</span>
+      </div>
+      <div class="hint">تشطيب أساسي بس (أرضيات وعزل). البرجولات واللاندسكيب بعد المعاينة، ولو العميل سأل: البرجولة الواحدة من 60 لـ 100 ألف. سيبها فاضية لو مفيش.</div>
+    </fieldset>
+
+    <fieldset>
+      <legend>المساحة دي</legend>
+      <div class="chips" data-name="kind"></div>
+      <div class="hint">إجمالي يعني شامل الحيطان والمشاع. صافي يعني المساحة الداخلية بس.</div>
+    </fieldset>
+
+    <fieldset>
+      <legend>عدد الحمامات</legend>
+      <div class="stepper">
+        <button type="button" id="bMinus" aria-label="أقل">−</button>
+        <output id="baths">1</output>
+        <button type="button" id="bPlus" aria-label="أكتر">+</button>
+      </div>
+      <div class="hint" id="bathHint"></div>
+      <div class="toggles compact">
+        <label><input type="checkbox" id="hung"> قاعدة معلقة</label>
+        <label><input type="checkbox" id="concealed"> سباكة دفن بالكامل</label>
+      </div>
+    </fieldset>
+
+    <fieldset>
+      <legend>حالة الوحدة دلوقتي</legend>
+      <div class="chips" data-name="state"></div>
+      <div class="toggles"><label><input type="checkbox" id="alu"> الشبابيك الألوميتال موجودة</label></div>
+    </fieldset>
+
+    <fieldset>
+      <legend>مستوى التشطيب</legend>
+      <div class="chips" data-name="level"></div>
+    </fieldset>
+
+    <fieldset class="toggles">
+      <legend>إضافات (مش داخلة في سعر المتر)</legend>
+      <label><input type="checkbox" id="kitchen"> مطبخ</label>
+      <label><input type="checkbox" id="ac"> تأسيس تكييفات</label>
+      <label><input type="checkbox" id="smart"> سمارت هوم</label>
+    </fieldset>
+
+    <fieldset>
+      <legend>محتاج تصميم؟</legend>
+      <div class="chips" data-name="design"></div>
+    </fieldset>
+
+    <fieldset>
+      <legend>ميزانية العميل</legend>
+      <div class="row">
+        <input type="number" id="budget" min="0" step="50" placeholder="؟" inputmode="numeric" aria-label="ميزانية العميل بالألف جنيه">
+        <span class="unit">ألف جنيه</span>
+      </div>
+      <div class="quick" style="margin-top:8px">
+        <button type="button" data-budget="300">300 ألف</button>
+        <button type="button" data-budget="500">500 ألف</button>
+        <button type="button" data-budget="750">750 ألف</button>
+        <button type="button" data-budget="1000">مليون</button>
+        <button type="button" data-budget="1500">1.5 مليون</button>
+        <button type="button" data-budget="2500">2.5 مليون</button>
+      </div>
+      <div class="hint">سيبها فاضية لو العميل مقالش.</div>
+    </fieldset>
+
+    <fieldset>
+      <legend>الوحدة مستلمة؟</legend>
+      <div class="chips" data-name="handover"></div>
+    </fieldset>
+
+    <fieldset>
+      <legend>عايز يبدأ امتى؟</legend>
+      <div class="chips" data-name="timing"></div>
+    </fieldset>
+
+    <fieldset>
+      <legend>طرق الدفع</legend>
+      <div class="tablewrap"><table class="plansIn" id="plansIn"></table></div>
+      <div class="hint">اكتب الخصم والمقدم بإيدك. بيتحفظوا على الجهاز.</div>
+      <div style="margin-top:12px;font-weight:600;font-size:.95rem">النظام اللي يطلع بيه الكوتيشن والرسالة</div>
+      <div id="planPick" style="margin-top:8px"></div>
+    </fieldset>
+
+    <fieldset class="client">
+      <legend>بيانات الكوتيشن</legend>
+      <input id="cCo" type="text" placeholder="اسم الشركة" aria-label="اسم الشركة" autocomplete="off">
+      <input id="cName" type="text" placeholder="اسم العميل" autocomplete="off">
+      <input id="cPhone" type="tel" placeholder="رقم الموبايل" inputmode="tel" dir="ltr" style="text-align:right" autocomplete="off">
+      <input id="cAddr" type="text" placeholder="العنوان أو اسم الكمبوند" autocomplete="off">
+      <input id="cRep" type="text" list="repList" placeholder="اسم مسؤول المبيعات" autocomplete="off">
+      <datalist id="repList"><option value="دينا"><option value="أسماء"><option value="إبراهيم"></datalist>
+      <input id="cRepPhone" type="tel" placeholder="رقم مسؤول المبيعات" inputmode="tel" dir="ltr" style="text-align:right" autocomplete="off">
+    </fieldset>
+  </form>
+
+  <section class="panel result" aria-live="polite">
+    <div class="verdict" id="verdict"></div>
+    <p class="label">السعر يبدأ من</p>
+    <div class="big" id="total"></div>
+    <p class="perm" id="perm"></p>
+    <p class="perm" id="designNote" hidden></p>
+    <div id="plansOut"></div>
+    <details class="more"><summary>تفاصيل الرقم (للسيلز بس)</summary>
+    <p class="hint" id="realRange"></p>
+    <div class="stack" id="stack"></div>
+    <div class="legend" id="legend"></div>
+    </details>
+    <div class="note">
+      <b>مش داخل في الرقم</b>
+      المطبخ (إلا لو اخترته)، أجهزة التكييف، الأجهزة الكهربائية، الأثاث، النجف، الواجهات واللاندسكيب.
+    </div>
+    <div class="actions">
+      <button class="btn" type="button" id="copy">انسخ رسالة للعميل</button>
+      <button class="btn ghost" type="button" id="quoteBtn">طلّع كوتيشن مبدئي</button>
+      <button class="btn ghost" type="button" id="wa">ابعت واتساب</button>
+    </div>
+    <div class="toast" id="toast"></div>
+    <details class="more" id="saveBox"><summary>مقترح توفير لو السعر عالي عليه</summary>
+      <div id="savings"></div>
+      <div class="actions" style="margin-top:10px">
+        <button class="btn ghost" type="button" id="saveCopy">انسخ مقترح التوفير</button>
+        <button class="btn ghost" type="button" id="saveWa">ابعته واتساب</button>
+        <button class="btn" type="button" id="saveQuote">كوتيشن النسخة الاقتصادية</button>
+      </div>
+    </details>
+  </section>
+
+  <details class="settings panel" id="settings" hidden>
+    <summary>تعديل الأسعار</summary>
+    <p class="hint">الأسعار دي بتتحفظ على الجهاز ده بس. عدّلها حسب آخر مقايسات عندك.</p>
+    <div class="tablewrap"><table id="rates"></table></div>
+    <div class="tablewrap"><table id="bathRates"></table></div>
+    <div class="tablewrap"><table id="coRates"></table></div>
+    <div class="tablewrap"><table id="factors"></table></div>
+    <div class="actions" style="margin-top:12px">
+      <button class="btn ghost" type="button" id="reset">رجّع الأسعار الأصلية</button>
+    </div>
+  </details>
+</div>
+
+<div id="quote">
+  <div class="quote-bar">
+    <button class="btn" type="button" id="quoteSend">ابعت PDF واتساب</button>
+    <button class="btn ghost" type="button" id="quotePrint">اطبع أو احفظ PDF</button>
+    <button class="btn ghost" type="button" id="quoteBack">رجوع للحاسبة</button>
+    <label style="display:flex;align-items:center;gap:8px;flex-basis:100%;cursor:pointer"><input type="checkbox" id="showOpt" checked style="width:20px;height:20px;accent-color:var(--accent)"> إظهار الإضافات الاختيارية في الكوتيشن</label>
+    <p class="hint">«ابعت PDF واتساب» بيجهز الملف ويفتح قايمة المشاركة، اختار منها واتساب. لو القايمة مظهرتش، الملف هيتحفظ وواتساب هيفتح بالرسالة، ارفق الملف من عندك.</p>
+  </div>
+  <div class="toast" id="toast2" aria-live="polite"></div>
+  <article id="quoteDoc"></article>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script>
+const OPTS = {
+  type:  [["apt","شقة"],["duplex","دوبلكس"],["villa","فيلا"],["townhouse","تاون هاوس"],["office","إداري / تجاري"]],
+  region: [["cairo","القاهرة والجيزة"],["qal","القليوبية"],["assiut","أسيوط"],["delta","الدلتا والقناة"],["saeed","باقي الصعيد"],["coast","الساحل والسواحل"]],
+  site: [["compound","كمبوند أو المبيت ممنوع"],["open","برا كمبوند والمبيت متاح"]],
+  design: [["no","لأ"],["yes","أيوه، محتاج تصميم"]],
+  floor: [["0","أرضي"],["1","1"],["2","2"],["3","3"],["4","4"],["5","5"],["6","6 وأعلى"]],
+  kind:  [["gross","إجمالي"],["net","صافي"]],
+  state: [["brick","على الطوب"],["half","نص تشطيب"],["refinish","إعادة تشطيب"]],
+  level: [["any","مش محدد"],["eco","اقتصادي"],["mid","متوسط"],["super","سوبر لوكس"]],
+  handover: [["yes","أيوه"],["soon","خلال 3 شهور"],["no","لسه"]],
+  timing: [["now","خلال شهر"],["q","من 1 لـ 3 شهور"],["later","لسه بيسأل"]]
+};
+const DEFAULTS = {
+  // جنيه / م² — شامل التشطيب وحمام لكل 70 م² صافي
+  gross: {any:[4500,8800],  eco:[4500,5700], mid:[5700,6800], super:[7200,8800]},
+  net:   {any:[5500,11000], eco:[5500,7000], mid:[7000,8500], super:[9000,11000]},
+  netRatio: 0.8,      // الصافي ≈ 80% من الإجمالي
+  markup: 15,         // السعر المعلن أعلى من الحسبة الحقيقية بالنسبة دي
+  nego: 5,            // مساحة تفاوض فوق السعر المعلن، للخصم مع العميل (%)
+  bathM2: 70,         // كل 70 م² صافي ليهم حمام
+  bathPerM2: 1000,    // تكلفة الحمام موزعة: 1000 جنيه / م² (يعني 70 ألف للحمام)
+  hungDiff: 5000,     // فرق القاعدة المعلقة للحمام
+  concealed: 15000,   // سباكة دفن بالكامل للحمام
+  villaStairs: 100000, // سلم الفيلا
+  minPrice: 450000,   // أقل سعر لأي وحدة فيها حمام ومطبخ وريسبشن وغرفة (مستوى اقتصادي، على الطوب)
+  tierFrom: 200, tierTo: 500, maxDisc: 30,  // خصم بيبدأ بعد 200 متر إجمالي ويزيد بالتدريج لحد 30% عند 500 متر
+  kitchen:[100000,300000], ac:[250,450], smart:[600,1200],
+  regionPct: {cairo:0, qal:0, assiut:0, delta:10, saeed:20, coast:20},  // زيادة حسب المحافظة (%)
+  aluNet: 250, aluGross: 300,  // خصم لو الألوميتال موجود (جنيه / م²)
+  extRate: [1500, 2000],  // المساحة الخارجية: تشطيب أساسي بس (جنيه / م²)
+  openSiteDisc: 5,    // خصم لو برا كمبوند والمبيت متاح (%)
+  designPerM2: 150,   // التصميم (مبدئي)، بيتخصم من المقايسة لو اتعاقد
+  floorPct: 1, highFloorPct: 10,  // 1% لكل دور لحد الخامس، وبعده 10% ثابتة
+  buildingPct: 20,    // تاون هاوس: واجهة ومدخل وسلم وروف (مبدئي، لازم معاينة)
+  typeF:  {apt:1, duplex:1, villa:1, townhouse:1, office:1},
+  stateF: {brick:1, half:0.92, refinish:0.95}
+};
+const FLOOR_TYPES = ["apt","duplex","office"], EXT_TYPES = ["villa","duplex","townhouse"];
+const HUNG_DEFAULT = {any:null, eco:false, mid:true, super:true};
+const LOWER = {any:"eco", super:"mid", mid:"eco"};
+const DEFAULT_CHECKED = {type:"apt", kind:"gross", state:"brick", level:"any", region:"cairo", design:"no", site:"compound"};
+const NAME = k => Object.fromEntries(OPTS[k]);
+const KEY = "fin-rates-v8";
+let R = load();
+let bathsManual = false;
+
+function load(){
+  try{ const s = localStorage.getItem(KEY); if(s) return Object.assign(structuredClone(DEFAULTS), JSON.parse(s)); }catch(e){}
+  return structuredClone(DEFAULTS);
+}
+function save(){ try{ localStorage.setItem(KEY, JSON.stringify(R)); }catch(e){} }
+
+document.querySelectorAll(".chips").forEach(box=>{
+  const name = box.dataset.name;
+  OPTS[name].forEach(([v,t])=>{
+    const id = name+"-"+v;
+    box.insertAdjacentHTML("beforeend",
+      `<input type="radio" name="${name}" id="${id}" value="${v}" ${DEFAULT_CHECKED[name]===v?"checked":""}><label for="${id}">${t}</label>`);
+  });
+});
+
+const $ = id => document.getElementById(id);
+const val = n => { const el = document.querySelector(`input[name=${n}]:checked`); return el ? el.value : null; };
+
+function fmt(n){
+  if(n >= 1e6){ const m = Math.round(n/1e5)/10; return {num: m.toLocaleString("en-US"), unit:"مليون"}; }
+  return {num: (Math.round(n/1e4)*10).toLocaleString("en-US"), unit:"ألف"};
+}
+function fmtText(n){ const f = fmt(n); return f.num + " " + f.unit; }
+function round10k(n){ return Math.round(n/1e4)*1e4; }
+function rangeText(lo,hi){ return `${fmtText(lo)} – ${fmtText(hi)}`; }
+
+function bathWord(n){ return n===1?"حمام واحد":n===2?"حمامين":n+" حمامات"; }
+function netArea(s){ return s.kind==="net" ? s.area : s.area*R.netRatio; }
+function autoBaths(s){ return Math.max(1, Math.round(netArea(s)/R.bathM2)); }
+
+function readState(){
+  return {
+    type:val("type"), kind:val("kind"), state:val("state"), level:val("level"),
+    area: parseFloat($("area").value)||0, baths: parseInt($("baths").value)||0,
+    hung:$("hung").checked, concealed:$("concealed").checked,
+    kitchen:$("kitchen").checked, ac:$("ac").checked, smart:$("smart").checked,
+    units: parseInt($("units").value)||1, alu: $("alu").checked, floor: val("floor"), pent: $("pent").checked, region: val("region"), site: val("site"),
+    ext: parseFloat($("ext").value)||0
+  };
+}
+
+// خصم على السعر كله بيزيد بالتدريج بعد 200 متر (حوالي 10% عند 300 وحد 30%)، من غير قفزة في السعر
+function discountFor(s){
+  const g = s.kind==="net" ? s.area/R.netRatio : s.area;
+  const t = (g - R.tierFrom) / Math.max(1, R.tierTo - R.tierFrom);
+  return Math.min(1, Math.max(0, t)) * R.maxDisc/100;
+}
+function effArea(s){ return s.area * (1 - discountFor(s)); }
+
+// الحسبة كلها هنا. تعديلات الحمامات بتدخل جوه رقم التشطيب ومبتظهرش لوحدها.
+function floorPct(s){
+  if(!FLOOR_TYPES.includes(s.type) || s.floor===null) return 0;
+  const n = +s.floor; return n>5 ? R.highFloorPct/100 : n*R.floorPct/100;
+}
+function showExt(s){ return EXT_TYPES.includes(s.type) || (FLOOR_TYPES.includes(s.type) && (s.floor==="0" || s.pent)); }
+
+function compute(s){
+  const f = R.typeF[s.type]*R.stateF[s.state];
+  const base = R[s.kind][s.level].map(x=>x*effArea(s)*f);
+  let adj = (s.baths*R.bathM2 - netArea(s)) * R.bathPerM2;
+  const def = HUNG_DEFAULT[s.level];
+  if(def!==null && s.hung!==def) adj += (s.hung?1:-1)*R.hungDiff*s.baths;
+  if(s.concealed) adj += R.concealed*s.baths;
+  let fin = base.map(x=>Math.max(0,x+adj));
+  // الحد الأدنى: أي وحدة مهما صغرت مش أقل من minPrice (بيزيد مع المستوى)
+  const floor = R.minPrice * (R[s.kind][s.level][0]/R[s.kind].eco[0]) * R.stateF[s.state];
+  if(fin[0] < floor){ const k = fin[0]>0 ? floor/fin[0] : 1; fin = [floor, Math.max(fin[1]*k, floor*1.1)]; }
+  if(s.type==="villa" || s.type==="duplex") fin = fin.map(x=>x+R.villaStairs);
+  // خصم الألوميتال مكتوب بالسعر المعلن: 250 للمتر يعني العميل يشوف 250 للمتر بالظبط
+  if(s.alu) fin = fin.map(x=>Math.max(0, x - (s.kind==="net"?R.aluNet:R.aluGross)*s.area/priceMult()));
+  const parts = [["التشطيب", fin, "var(--bar1)"]];
+  if(s.kitchen) parts.push(["مطبخ", R.kitchen.slice(), "var(--bar3)"]);
+  const extra=[0,0];
+  if(s.ac){ extra[0]+=R.ac[0]*s.area; extra[1]+=R.ac[1]*s.area; }
+  if(s.smart){ extra[0]+=R.smart[0]*s.area; extra[1]+=R.smart[1]*s.area; }
+  if(extra[1]>0) parts.push([[s.ac&&"تأسيس تكييفات", s.smart&&"سمارت هوم"].filter(Boolean).join(" و"), extra, "var(--bar4)"]);
+  // تاون هاوس: الشقة × عدد الشقق + نسبة للواجهة والمدخل والسلم والروف
+  if(s.type==="townhouse"){
+    parts.forEach(p=>{ p[1] = p[1].map(x=>x*s.units); });
+    const tot = [0,1].map(i=>parts.reduce((t,p)=>t+p[1][i],0));
+    parts.push(["واجهة ومدخل وسلم وروف (مبدئي)", tot.map(x=>x*R.buildingPct/100), "var(--bar2)"]);
+  }
+  // الدور: بيزود المقايسة كلها
+  const fp = floorPct(s);
+  if(fp) parts.forEach(p=>{ p[1] = p[1].map(x=>x*(1+fp)); });
+  // مساحة خارجية بسعر الاقتصادي، والتفاصيل بعد المعاينة
+  if(showExt(s) && s.ext>0) parts.push(["مساحة خارجية (مبدئي)", R.extRate.map(x=>x*s.ext), "var(--bar2)"]);
+  // المحافظة: زيادة على المقايسة كلها
+  const rp = (R.regionPct[s.region]||0)/100;
+  if(rp) parts.forEach(p=>{ p[1] = p[1].map(x=>x*(1+rp)); });
+  // برا كمبوند والمبيت متاح: خصم على المقايسة كلها
+  if(s.site==="open") parts.forEach(p=>{ p[1] = p[1].map(x=>x*(1-R.openSiteDisc/100)); });
+  const lo = round10k(parts.reduce((t,p)=>t+p[1][0],0));
+  const hi = round10k(parts.reduce((t,p)=>t+p[1][1],0));
+  return {lo, hi, mid:(lo+hi)/2, parts, rawLo: parts.reduce((t,p)=>t+p[1][0],0)};
+}
+
+// اقتراحات التوفير: كل واحد بيرجع نسخة معدلة من الحالة
+function savingsOptions(s){
+  const opts = [];
+  if(LOWER[s.level] && s.type!=="villa"){
+    const to = LOWER[s.level];
+    opts.push({id:"lvl", label:`مستوى ${NAME("level")[to]}`, client:`التشطيب بمستوى ${NAME("level")[to]} (نفس جودة التأسيس، الفرق في الديكور والتشطيب النهائي)`,
+      apply:x=>({...x, level:to, hung: HUNG_DEFAULT[to] ?? x.hung})});
+  }
+  opts.push({id:"hung", label:"قاعدة أرضي بدل المعلقة", client:"قواعد أرضي بدل المعلقة في الحمامات", when:x=>x.hung, apply:x=>({...x, hung:false})});
+  opts.push({id:"conc", label:"خلاطات خارجي بدل الدفن", client:"خلاطات خارجي بدل الدفن الكامل", when:x=>x.concealed, apply:x=>({...x, concealed:false})});
+  opts.push({id:"smart", label:"تأجيل السمارت هوم", client:"تأجيل السمارت هوم لمرحلة بعدين", when:x=>x.smart, apply:x=>({...x, smart:false})});
+  return opts;
+}
+
+let current = null, savingsSel = new Set();
+
+// ===== طرق الدفع =====
+const PLANS_DEFAULT = [
+  {id:"cash", name:"كاش", disc:15, down:50, months:0, splits:2},
+  {id:"y1", name:"تقسيط سنة", disc:7, down:40, months:12},
+  {id:"y15", name:"تقسيط سنة ونص", disc:3, down:30, months:18},
+  {id:"y2", name:"تقسيط سنتين", disc:0, down:30, months:24}
+];
+let PLANS = (()=>{ try{ const x = JSON.parse(localStorage.getItem("fin-plans-v2")||"null"); if(Array.isArray(x) && x.length===PLANS_DEFAULT.length) return x; }catch(e){} return structuredClone(PLANS_DEFAULT); })();
+function buildPlansIn(){
+  $("plansIn").innerHTML = `<tr><th>الطريقة</th><th>خصم %</th><th>مقدم %</th></tr>` + PLANS.map((p,i)=>
+    `<tr><td>${p.name}</td><td><input type="number" min="0" max="50" step="0.5" data-plan="${i}" data-f="disc" value="${p.disc}" inputmode="decimal"></td><td><input type="number" min="0" max="100" step="5" data-plan="${i}" data-f="down" value="${p.down}" inputmode="decimal"></td></tr>`).join("");
+  let sel = "cash"; try{ sel = localStorage.getItem("fin-plan-sel") || "cash"; }catch(e){}
+  if(!PLANS.find(p=>p.id===sel)) sel = "cash";
+  $("planPick").innerHTML = `<div class="chips">` + PLANS.map(p=>`<input type="radio" name="plan" id="plan-${p.id}" value="${p.id}" ${p.id===sel?"checked":""}><label for="plan-${p.id}">${p.name}</label>`).join("") + `</div>`;
+}
+function selPlan(){ const id = val("plan") || "cash"; try{ localStorage.setItem("fin-plan-sel", id); }catch(e){} return PLANS.find(p=>p.id===id) || PLANS[0]; }
+// نص نظام الدفع للرسالة والكوتيشن
+function planLine(p,c){
+  if(p.months) return `${fmtK(c.price)} جنيه${p.disc?` بعد خصم ${p.disc}%`:""}، مقدم ${p.down}% (${fmtK(c.down)}) والباقي على ${p.months} شهر، القسط حوالي ${money(c.inst)} جنيه`;
+  if(p.splits) return `${fmtK(c.price)} جنيه${p.disc?` بعد خصم ${p.disc}%`:""}، مقدم ${p.down}% (${fmtK(c.down)}) والباقي على ${p.splits===2?"دفعتين":p.splits+" دفعات"} متساوية (${fmtK(c.each)} كل دفعة) خلال فترة التنفيذ، حوالي شهرين ونص`;
+  return `${fmtK(c.price)} جنيه${p.disc?` بعد خصم ${p.disc}%`:""}`;
+}
+function readPlans(){
+  document.querySelectorAll("#plansIn input").forEach(el=>{ const v=parseFloat(el.value); if(!isNaN(v)) PLANS[+el.dataset.plan][el.dataset.f]=v; });
+  try{ localStorage.setItem("fin-plans-v2", JSON.stringify(PLANS)); }catch(e){}
+}
+function priceMult(){ return (1+R.markup/100)*(1+(R.nego||0)/100); }
+function listPrice(lo){ const x = lo*priceMult(); return x>=1e6 ? Math.ceil(x/1e4 - 1e-9)*1e4 : Math.ceil(x/5e3 - 1e-9)*5e3; }
+function planCalc(list,p){
+  const price = Math.round(list*(1-p.disc/100)/1000)*1000;
+  const down = Math.round(price*p.down/100/1000)*1000;
+  if(p.months) return {price, down, inst: Math.round((price-down)/p.months/100)*100};
+  if(p.splits) return {price, down, each: Math.round((price-down)/p.splits/1000)*1000};
+  return {price};
+}
+function fmtK(n){ return n>=1e6 ? `${(Math.round(n/1e4)/100).toLocaleString("en-US")} مليون` : `${Math.round(n/1000).toLocaleString("en-US")} ألف`; }
+
+function calc(){
+  readPlans();
+  const s0 = readState();
+  $("unitsBox").hidden = s0.type!=="townhouse";
+  $("floorBox").hidden = !FLOOR_TYPES.includes(s0.type);
+  $("extBox").hidden = !showExt(s0);
+  $("areaLabel").textContent = s0.type==="townhouse" ? "مساحة الشقة الواحدة" : "المساحة";
+  const s = readState();
+  if(!bathsManual){ $("baths").value = autoBaths(s); s.baths = autoBaths(s); }
+  $("bathHint").textContent = `المعتاد لـ ${Math.round(netArea(s))} م² صافي: ${bathWord(autoBaths(s))}.` + (bathsManual?" متظبط يدوي.":"");
+  const r = compute(s); current = {s, r};
+  verdict(r.lo, s);
+
+  const list = listPrice(r.rawLo); calc.list = list;
+  const lt = fmtK(list).split(" ");
+  $("total").innerHTML = `${lt[0]} <span class="cur">${lt.slice(1).join(" ")} جنيه</span>`;
+  const pm = s.area>0 ? Math.round(list/s.area/100)*100 : 0;
+  $("perm").innerHTML = `يعني من حوالي <b>${pm.toLocaleString("en-US")}</b> جنيه للمتر ${s.kind==="net"?"الصافي":"الإجمالي"}`;
+  $("plansOut").innerHTML = `<table class="plans"><tr><th>الدفع</th><th>السعر</th><th>المقدم</th><th>القسط</th></tr>` + PLANS.map(p=>{ const c=planCalc(list,p);
+    return `<tr><td>${p.name}${p.disc?` <span class="hint">(-${p.disc}%)</span>`:""}</td><td class="n">${money(c.price)}</td><td class="n">${c.down!==undefined?money(c.down):"—"}</td><td class="n">${c.inst!==undefined?`${p.months} × ${money(c.inst)}`:c.each!==undefined?`${p.splits} × ${money(c.each)}`:"—"}</td></tr>`; }).join("") + `</table>`;
+  $("realRange").textContent = `الحسبة الحقيقية قبل زيادة ${R.markup}%: ${rangeText(r.lo, r.hi)} جنيه. متقولهاش للعميل.${R.nego ? ` معاك مساحة خصم إضافي للتفاوض لحد ${R.nego}% فوق خصم نظام الدفع.` : ""}`;
+
+  const designFee = val("design")==="yes" ? Math.round(R.designPerM2 * s.area * (s.type==="townhouse" ? s.units : 1)/1000)*1000 : 0;
+  const feeText = designFee >= 1e6 ? fmtText(designFee) : `${(designFee/1000).toLocaleString("en-US")} ألف`;
+  $("designNote").hidden = !designFee;
+  if(designFee) $("designNote").innerHTML = `التصميم: حوالي <b>${feeText}</b> جنيه، وبيتخصم من المقايسة لو اتعاقد على التنفيذ.`;
+  calc.designFee = designFee;
+  const designMsg = designFee ? `\nالتصميم حوالي ${feeText} جنيه (سعر مبدئي)، وبيتخصم بالكامل من المقايسة في حالة التعاقد على التنفيذ.` : "";
+  const mid = r.parts.map(p=>(p[1][0]+p[1][1])/2), sum = mid.reduce((t,x)=>t+x,0)||1;
+  $("stack").innerHTML = r.parts.map((p,i)=>`<span style="width:${mid[i]/sum*100}%;background:${p[2]}"></span>`).join("");
+  $("legend").innerHTML = r.parts.map(p=>`<div><span><i style="background:${p[2]}"></i>${p[0]}</span><span class="v">${rangeText(p[1][0],p[1][1])}</span></div>`).join("");
+
+  const lvText = (s.level==="any" ? "" : `، مستوى ${NAME("level")[s.level]}`)
+    + (FLOOR_TYPES.includes(s.type) && s.floor!==null ? (s.floor==="0" ? "، دور أرضي" : `، الدور ${NAME("floor")[s.floor]}`) : "");
+  const unitText = s.type==="townhouse" ? `تاون هاوس ${s.units} ${s.units===1?"شقة":"شقق"}، مساحة الشقة ${s.area} م² ${s.kind==="net"?"صافي":"إجمالي"}` : `${NAME("type")[s.type]} مساحة ${s.area} م² ${s.kind==="net"?"صافي":"إجمالي"}`;
+  const extNote = (s.type==="townhouse" ? "\nالواجهة والمدخل والسلم محسوبين مبدئيًا، وتفاصيلهم بتتحدد في المعاينة." : "")
+    + (showExt(s) && s.ext>0 ? "\nالرقم شامل التشطيب الأساسي للروف أو الحديقة. البرجولات واللاندسكيب بيتسعروا بعد ما نصممهم مع حضرتك في المعاينة." : "");
+  calc.msg = `${greeting()}
+تقدير مبدئي لتشطيب ${unitText} (${NAME("state")[s.state]})${lvText}:
+يبدأ من ${fmtK(list)} جنيه، والرقم بيتعدل حسب اختيارات حضرتك.${designMsg}${extNote}
+
+نظام الدفع (${selPlan().name}): ${planLine(selPlan(), planCalc(list, selPlan()))}.
+
+في المستويات التلاتة عندنا الخامات كلها معتمدة وجودتها عالية، خصوصًا في التأسيس من سباكة وكهربا وعزل، لأنه الجزء اللي بيعيش مع الوحدة سنين حتى لو مش باين. الفرق بين مستوى والتاني بيبقى في الديكور والتشطيب النهائي: نوع الأرضيات (سيراميك أو بورسلين)، وتفاصيل الجيبسون بورد والإضاءة، ونوع الدهانات.
+ومبنشتغلش بخامات أقل من كده في أي مشروع.
+
+الرقم ده مبدئي، ومش شامل الأجهزة والأثاث والنجف. السعر النهائي بيتحدد بعد المعاينة والمقايسة التفصيلية.
+لو مناسب لحضرتك، نحدد ميعاد للمعاينة.
+
+${repSig()}`;
+  renderSavings();
+}
+
+function renderSavings(){
+  const {s, r} = current;
+  const avail = savingsOptions(s).filter(o=>!o.when || o.when(s));
+  avail.forEach(o=>{ o.save = r.mid - compute(o.apply(s)).mid; });
+  const list = avail.filter(o=>o.save>0);
+  [...savingsSel].forEach(id=>{ if(!list.find(o=>o.id===id)) savingsSel.delete(id); });
+  if(!list.length){ $("savings").innerHTML = `<p class="hint">مفيش بنود توفير متاحة على الاختيارات دي. ممكن تقترح تقسيم التنفيذ على مراحل.</p>`; calc.saveMsg=null; return; }
+  let alt = s; list.filter(o=>savingsSel.has(o.id)).forEach(o=>{ alt = o.apply(alt); });
+  const ar = compute(alt);
+  $("savings").innerHTML = list.map(o=>`<label><input type="checkbox" data-save="${o.id}" ${savingsSel.has(o.id)?"checked":""}> ${o.label} <span class="hint">يوفر حوالي ${fmtText(round10k(o.save))}</span></label>`).join("")
+    + (savingsSel.size ? `<p class="saved">بعد التوفير: يبدأ من <b>${fmtK(listPrice(ar.rawLo))}</b> جنيه</p>` : `<p class="hint">علّم اللي يناسب العميل.</p>`);
+  const chosen = list.filter(o=>savingsSel.has(o.id));
+  calc.alt = chosen.length ? {s:alt, r:ar, items:chosen} : null;
+  calc.saveMsg = chosen.length ? `${greeting()}
+لو حابب نقرّب التقدير من ميزانية حضرتك، ممكن:
+${chosen.map(o=>"- "+o.client).join("\n")}
+
+ده ينزّل السعر ليبدأ من ${fmtK(listPrice(ar.rawLo))} جنيه، من غير أي تنازل في جودة التأسيس أو الخامات المعتمدة.
+وممكن كمان نقسم التنفيذ على مراحل لو ده أريح لحضرتك.` : null;
+}
+
+function verdict(lo,s){
+  const b = parseFloat($("budget").value);
+  const budget = isNaN(b)||b<=0 ? null : b*1000;
+  const ho = val("handover"), tm = val("timing");
+  const why = []; let bs, tip = "";
+  if(budget===null){ bs=1; why.push("اسأل عن الميزانية"); }
+  else if(budget>=lo){ bs=2; why.push("الميزانية مناسبة"); }
+  else if(budget>=lo*0.75){ bs=1; why.push("الميزانية قريبة من الرينج"); }
+  else { bs=0; why.push("الميزانية أقل من الرينج"); }
+  if(budget!==null && budget<lo){
+    const fit = (s.type==="villa"?["super"]:["super","mid","eco"]).find(k=>compute({...s, level:k, hung:HUNG_DEFAULT[k]}).lo<=budget);
+    tip = fit ? ` تكفي مستوى ${NAME("level")[fit]}، أو افتح مقترح التوفير.` : " حتى الاقتصادي أعلى منها، افتح مقترح التوفير.";
+    $("saveBox").open = true;
+  }
+  if(!ho) why.push("اسأل الوحدة مستلمة ولا لا"); else if(ho==="no") why.push("الوحدة لسه متسلمتش");
+  if(!tm) why.push("اسأل عايز يبدأ امتى"); else if(tm==="later") why.push("لسه في مرحلة السؤال");
+  const score = bs*2 + ({yes:1,soon:1,no:0}[ho] ?? 0.5) + ({now:2,q:1,later:0}[tm] ?? 1);
+  let cls, title;
+  if(budget===null && !ho && !tm){ cls=""; title="اسأل الـ3 أسئلة تحت"; }
+  else if(score>=5 && bs>0){ cls="go"; title="جاد، احجز معاينة"; }
+  else if(score>=3.5){ cls="wait"; title="محتاج متابعة"; }
+  else { cls="no"; title="مش جاهز دلوقتي"; }
+  $("verdict").className = "verdict "+cls;
+  $("verdict").innerHTML = `<h2>${title}</h2><p>${why.join("، ")}.${tip}</p>`;
+}
+
+// events
+// الفيلا سوبر لوكس إجباري
+function lockVilla(){
+  const villa = val("type")==="villa";
+  document.querySelectorAll("input[name=level]").forEach(r=>{ r.disabled = villa && r.value!=="super"; });
+  if(villa && val("level")!=="super"){ $("level-super").checked = true; $("hung").checked = HUNG_DEFAULT.super; }
+}
+document.getElementById("f").addEventListener("input", e=>{
+  if(e.target.name==="type") lockVilla();
+  if(e.target.name==="level"){ const d = HUNG_DEFAULT[e.target.value]; if(d!==null) $("hung").checked = d; }
+  calc();
+});
+document.querySelectorAll("[data-area]").forEach(b=>b.addEventListener("click",()=>{ $("area").value=b.dataset.area; calc(); }));
+document.querySelectorAll("[data-budget]").forEach(b=>b.addEventListener("click",()=>{ $("budget").value=b.dataset.budget; calc(); }));
+$("uMinus").onclick=()=>{ $("units").value=Math.max(2,(+$("units").value)-1); calc(); };
+$("uPlus").onclick =()=>{ $("units").value=Math.min(20,(+$("units").value)+1); calc(); };
+$("bMinus").onclick=()=>{ bathsManual=true; $("baths").value=Math.max(1,(+$("baths").value)-1); calc(); };
+$("bPlus").onclick =()=>{ bathsManual=true; $("baths").value=Math.min(12,(+$("baths").value)+1); calc(); };
+$("savings").addEventListener("change", e=>{ const id=e.target.dataset.save; if(!id) return; e.target.checked?savingsSel.add(id):savingsSel.delete(id); renderSavings(); });
+
+function toast(t){ $("toast").textContent=t; if($("toast2")) $("toast2").textContent=t; clearTimeout(toast.t); toast.t=setTimeout(()=>{ $("toast").textContent=""; if($("toast2")) $("toast2").textContent=""; },3500); }
+async function copyText(t){
+  try{ await navigator.clipboard.writeText(t); toast("الرسالة اتنسخت."); }
+  catch(e){ const ta=document.createElement("textarea"); ta.value=t; document.body.appendChild(ta); ta.select();
+    try{ document.execCommand("copy"); toast("الرسالة اتنسخت."); }catch(_){ toast("النسخ مش متاح هنا، انسخها يدوي."); } ta.remove(); }
+}
+$("copy").onclick = ()=>copyText(calc.msg);
+$("wa").onclick = ()=>{ window.open("https://wa.me/?text="+encodeURIComponent(calc.msg),"_blank","noopener"); };
+$("saveCopy").onclick = ()=>{ if(!calc.saveMsg){ toast("علّم بند توفير الأول."); return; } copyText(calc.saveMsg); };
+$("saveWa").onclick = ()=>{ if(!calc.saveMsg){ toast("علّم بند توفير الأول."); return; } window.open("https://wa.me/?text="+encodeURIComponent(calc.saveMsg),"_blank","noopener"); };
+
+function pair(k,l){
+  const path = l ? `data-k="${k}" data-l="${l}"` : `data-k="${k}"`;
+  const v = l ? R[k][l] : R[k];
+  return `<div class="range"><input ${path} data-i="0" type="number" value="${v[0]}"><input ${path} data-i="1" type="number" value="${v[1]}"></div>`;
+}
+function single(k,step){ return `<input data-k="${k}" type="number" step="${step||1}" value="${R[k]}">`; }
+function buildSettings(){
+  const lv = OPTS.level;
+  let h = `<tr><th>سعر المتر (جنيه)</th>${lv.map(l=>`<th>${l[1]}</th>`).join("")}</tr>`;
+  h += `<tr><td>مساحة إجمالي</td>${lv.map(([l])=>`<td>${pair("gross",l)}</td>`).join("")}</tr>`;
+  h += `<tr><td>مساحة صافي</td>${lv.map(([l])=>`<td>${pair("net",l)}</td>`).join("")}</tr>`;
+  h += `<tr><td>مطبخ (جنيه)</td><td colspan="4">${pair("kitchen")}</td></tr>`;
+  h += `<tr><td>تأسيس تكييفات (جنيه / م²)</td><td colspan="4">${pair("ac")}</td></tr>`;
+  h += `<tr><td>سمارت هوم (جنيه / م²)</td><td colspan="4">${pair("smart")}</td></tr>`;
+  $("rates").innerHTML = h;
+
+  let g = `<tr><th>الحمامات</th><th>القيمة</th></tr>`;
+  g += `<tr><td>حمام لكل كام متر صافي</td><td>${single("bathM2")}</td></tr>`;
+  g += `<tr><td>تكلفة الحمام لكل متر (جنيه)</td><td>${single("bathPerM2",50)}</td></tr>`;
+  g += `<tr><td>فرق القاعدة المعلقة للحمام</td><td>${single("hungDiff",500)}</td></tr>`;
+  g += `<tr><td>سباكة دفن بالكامل للحمام</td><td>${single("concealed",500)}</td></tr>`;
+  g += `<tr><td>الصافي من الإجمالي</td><td>${single("netRatio",0.01)}</td></tr>`;
+  g += `<tr><th>منحنى السعر</th><th></th></tr>`;
+  g += `<tr><td>أقل سعر لأي وحدة (جنيه)</td><td>${single("minPrice",10000)}</td></tr>`;
+  g += `<tr><td>سلم الفيلا والدوبلكس (جنيه)</td><td>${single("villaStairs",5000)}</td></tr>`;
+  g += `<tr><td>زيادة السعر المعلن (%)</td><td>${single("markup")}</td></tr>`;
+  g += `<tr><td>مساحة التفاوض فوقها (%)</td><td>${single("nego")}</td></tr>`;
+  g += `<tr><td>التصميم (جنيه / م²)</td><td>${single("designPerM2",10)}</td></tr>`;
+  g += `<tr><td>خصم برا كمبوند والمبيت متاح (%)</td><td>${single("openSiteDisc")}</td></tr>`;
+  g += `<tr><td>مساحة خارجية أساسي (جنيه / م²)</td><td>${pair("extRate")}</td></tr>`;
+  g += `<tr><td>خصم ألوميتال موجود: صافي (جنيه / م²)</td><td>${single("aluNet",50)}</td></tr>`;
+  g += `<tr><td>خصم ألوميتال موجود: إجمالي (جنيه / م²)</td><td>${single("aluGross",50)}</td></tr>`;
+  g += `<tr><td>زيادة كل دور لحد الخامس (%)</td><td>${single("floorPct",0.5)}</td></tr>`;
+  g += `<tr><td>زيادة السادس وأعلى (%)</td><td>${single("highFloorPct")}</td></tr>`;
+  g += `<tr><td>تاون هاوس: واجهة ومدخل وسلم وروف (%)</td><td>${single("buildingPct")}</td></tr>`;
+  g += `<tr><th>زيادة المحافظة (%)</th><th></th></tr>`;
+  OPTS.region.forEach(([k,t])=>{ g += `<tr><td>${t}</td><td><input data-k="regionPct" data-l="${k}" type="number" step="1" value="${R.regionPct[k]}"></td></tr>`; });
+  g += `<tr><td>الخصم يبدأ بعد كام متر إجمالي</td><td>${single("tierFrom",10)}</td></tr>`;
+  g += `<tr><td>يوصل أقصاه عند كام متر</td><td>${single("tierTo",10)}</td></tr>`;
+  g += `<tr><td>أقصى خصم (%)</td><td>${single("maxDisc")}</td></tr>`;
+  $("bathRates").innerHTML = g;
+
+  let t = `<tr><th>معامل</th><th>القيمة</th><th>معامل</th><th>القيمة</th></tr>`;
+  const tf = OPTS.type.map(([k,x])=>["typeF",k,x]), sf = OPTS.state.map(([k,x])=>["stateF",k,x]);
+  for(let i=0;i<Math.max(tf.length,sf.length);i++){
+    const c = x=> x ? `<td>${x[2]}</td><td><input data-k="${x[0]}" data-l="${x[1]}" type="number" step="0.01" value="${R[x[0]][x[1]]}"></td>` : `<td></td><td></td>`;
+    t += `<tr>${c(tf[i])}${c(sf[i])}</tr>`;
+  }
+  $("factors").innerHTML = t;
+  $("coRates").innerHTML = `<tr><th>بيانات الكوتيشن</th><th></th></tr>` + [["name","اسم الشركة"],["sub","السطر تحت الاسم"],["phone","رقم التواصل"],["validity","صلاحية العرض (أيام)"]]
+    .map(([k,x])=>`<tr><td>${x}</td><td><input data-co="${k}" type="${k==="validity"?"number":"text"}" value="${esc(COMPANY[k])}" style="width:100%;min-width:180px"></td></tr>`).join("");
+}
+document.querySelector(".settings").addEventListener("change", e=>{
+  const t=e.target; if(!t.dataset.k) return;
+  const v=parseFloat(t.value); if(isNaN(v)) return;
+  const k=t.dataset.k, l=t.dataset.l, i=t.dataset.i;
+  if(k==="typeF"||k==="stateF"||k==="regionPct") R[k][l]=v;
+  else if(l) R[k][l][+i]=v;
+  else if(i!==undefined) R[k][+i]=v;
+  else R[k]=v;
+  save(); calc(); toast("الأسعار اتحفظت.");
+});
+document.querySelector(".settings").addEventListener("change", e=>{
+  const k = e.target.dataset.co; if(!k) return;
+  COMPANY[k] = k==="validity" ? (parseInt(e.target.value)||7) : e.target.value.trim();
+  $("cCo").value = COMPANY.name;
+  try{ localStorage.setItem("fin-company", JSON.stringify(COMPANY)); }catch(_){}
+  calc(); toast("بيانات الكوتيشن اتحفظت.");
+});
+$("reset").onclick=()=>{ R=structuredClone(DEFAULTS); try{localStorage.removeItem(KEY)}catch(e){} buildSettings(); calc(); toast("رجعت للأسعار الأصلية."); };
+
+
+// ===== كوتيشن مبدئي =====
+// فقرة «الخامات والجودة» بتتغير حسب الفئة
+const QUALITY = {
+  any: "في المستويات التلاتة عندنا الخامات كلها معتمدة وجودتها عالية، خصوصًا في التأسيس من سباكة وكهربا وعزل. الفرق بين مستوى والتاني بيبقى في الديكور والتشطيب النهائي: نوع الأرضيات (سيراميك أو بورسلين)، وتفاصيل الجيبسون بورد والإضاءة، ونوع الدهانات. ومبنشتغلش بخامات أقل من كده في أي مشروع.",
+  eco: "التأسيس كله بخامات معتمدة وجودتها عالية في السباكة والكهربا والعزل، وده ثابت عندنا في كل المستويات ومبننزلش عنه. التشطيب النهائي عملي ونضيف: سيراميك بمقاسات قياسية، وأسقف بسيطة بإضاءة مباشرة، ودهانات بتشطيب ناعم. مناسب لوحدة جاهزة للسكن بجودة تعيش، من غير تكلفة ديكور زيادة.",
+  mid: "نفس التأسيس المعتمد اللي بنشتغل بيه في كل المستويات، ومعاه مستوى ديكور أعلى: سيراميك بمقاسات أكبر واختيارات أوسع، وأسقف جيبسون بورد بإضاءة مخفية في الريسبشن والغرف الرئيسية، وأبواب وأدوات صحية من فئة أعلى. اختيار متوازن بين الشكل والتكلفة.",
+  super: "نفس التأسيس المعتمد، ومعاه تنفيذ التصميم كامل زي ما حضرتك عايزه من أول مرة: بورسلين بمقاسات كبيرة، وجيبسون بورد وإضاءة مخفية في كل الفراغات، وديكورات حوائط، وأدوات صحية وإكسسوارات من الفئة العليا. اختيار ممتاز للي عايز يخلص التشطيب مرة واحدة، ومش هيحتاج يكمل أو يجدد بعدها."
+};
+const CO_DEFAULT = {name:"مدار المعمار", sub:"تصميم وتشطيبات", phone:"+20 109 960 0188", validity:7};
+const COMPANY = Object.assign({}, CO_DEFAULT, (()=>{ try{ return JSON.parse(localStorage.getItem("fin-company")||"{}"); }catch(e){ return {}; } })());
+// اسم مسؤول المبيعات بيتفتكر على كل جهاز
+try{ $("cRep").value = localStorage.getItem("fin-rep")||""; }catch(e){}
+$("cRep").addEventListener("change", ()=>{ try{ localStorage.setItem("fin-rep", $("cRep").value.trim()); }catch(e){} });
+try{ $("cRepPhone").value = localStorage.getItem("fin-rep-phone")||""; }catch(e){}
+$("cRepPhone").addEventListener("change", ()=>{ try{ localStorage.setItem("fin-rep-phone", $("cRepPhone").value.trim()); }catch(e){} });
+function contactPhone(){ return $("cRepPhone").value.trim() || COMPANY.phone; }
+// اسم الشركة بيتغير من الفورم مباشرة وبيتفتكر على الجهاز
+$("cCo").value = COMPANY.name;
+$("cCo").addEventListener("input", ()=>{
+  COMPANY.name = $("cCo").value.trim() || CO_DEFAULT.name;
+  try{ localStorage.setItem("fin-company", JSON.stringify(COMPANY)); }catch(e){}
+  calc();
+});
+$("cCo").addEventListener("change", ()=>{ if(!$("cCo").value.trim()) $("cCo").value = COMPANY.name; buildSettings(); });
+function repSig(){ const r = $("cRep").value.trim(), ph = $("cRepPhone").value.trim(); return (r ? `${r}\n${COMPANY.name}` : `فريق ${COMPANY.name}`) + (ph ? `\n${ph}` : ""); }
+function esc(t){ return String(t).replace(/[&<>"]/g, c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c])); }
+function money(n){ return Math.round(n).toLocaleString("en-US"); }
+function buildQuote(st, rr, savings){
+  const s = st || current.s, r = rr || current.r, list = listPrice(r.rawLo ?? r.lo);
+  calc.quoteList = list;
+  const name = $("cName").value.trim(), phone = $("cPhone").value.trim(), addr = $("cAddr").value.trim(), rep = $("cRep").value;
+  const d = new Date();
+  const date = d.toLocaleDateString("ar-EG-u-nu-latn",{year:"numeric",month:"long",day:"numeric"});
+  const exp = new Date(d.getTime() + COMPANY.validity*864e5);
+  const expDate = exp.toLocaleDateString("ar-EG-u-nu-latn",{year:"numeric",month:"long",day:"numeric"});
+  const no = calc.fixedNo || `MDR-${d.getFullYear()}${String(d.getMonth()+1).padStart(2,"0")}${String(d.getDate()).padStart(2,"0")}-${Math.floor(100+Math.random()*900)}`;
+  // اسم ملف الـ PDF: بيتاخد من عنوان الصفحة وقت الطباعة
+  calc.quoteNo = no; calc.quoteExp = expDate; calc.quoteSavings = !!savings;
+  calc.quoteTitle = `${name ? name + " - " : ""}${no}${savings ? " - اقتصادي" : ""}`.replace(/[\\/:*?"<>|]/g, " ").replace(/\s+/g, " ").trim();
+  const kindT = s.kind==="net" ? "صافي" : "إجمالي";
+  const rows = [];
+  rows.push(["نوع الوحدة", NAME("type")[s.type] + (s.type==="townhouse" ? ` (${s.units} ${s.units===1?"شقة":"شقق"})` : "")]);
+  rows.push(["المحافظة", NAME("region")[s.region]]);
+  rows.push(["مكان الوحدة", NAME("site")[s.site]]);
+  if(FLOOR_TYPES.includes(s.type) && s.floor!==null) rows.push(["الدور", (s.floor==="0"?"أرضي":NAME("floor")[s.floor]) + (s.pent?" (بنتهاوس بروف)":"")]);
+  rows.push([s.type==="townhouse"?"مساحة الشقة":"المساحة", `${s.area} م² ${kindT}`]);
+  if(showExt(s) && s.ext>0) rows.push(["مساحة خارجية", `${s.ext} م² (روف / حديقة)`]);
+  rows.push(["حالة الوحدة", NAME("state")[s.state] + (s.alu?"، الشبابيك الألوميتال موجودة":"")]);
+  rows.push(["مستوى التشطيب", s.level==="any" ? "يتحدد مع حضرتك في المعاينة" : NAME("level")[s.level]]);
+  rows.push(["الحمامات", bathWord(s.baths) + (s.type==="townhouse"?" لكل شقة":"") + (s.hung?"، قواعد معلقة":"") + (s.concealed?"، سباكة دفن":"")]);
+  const ex = [s.kitchen&&"مطبخ", s.ac&&"تأسيس تكييفات", s.smart&&"سمارت هوم"].filter(Boolean);
+  if(ex.length) rows.push(["إضافات", ex.join("، ")]);
+
+  const notes = [
+    "الأسعار مبدئية مبنية على البيانات اللي فوق، والسعر النهائي بيتحدد بعد المعاينة والمقايسة التفصيلية.",
+    "العرض مش شامل: الأجهزة الكهربائية، أجهزة التكييف، الأثاث، النجف والإضاءة الديكورية" + (s.kitchen?"":"، المطبخ") + ".",
+  ];
+  if(showExt(s) && s.ext>0) notes.push("المساحة الخارجية محسوبة تشطيب أساسي. البرجولات واللاندسكيب بيتسعروا بعد التصميم.");
+  if(s.type==="townhouse") notes.push("الواجهة والمدخل والسلم والروف محسوبين مبدئيًا، وتفاصيلهم بتتحدد في المعاينة.");
+  if(calc.designFee) notes.push(`التصميم حوالي ${money(calc.designFee)} جنيه (سعر مبدئي)، وبيتخصم بالكامل من المقايسة في حالة التعاقد على التنفيذ.`);
+  notes.push(`العرض ساري لمدة ${COMPANY.validity} أيام من تاريخه، لحد ${expDate}.`);
+
+  $("quoteDoc").innerHTML = `
+  <header class="q-head">
+    <div><div class="q-brand">${esc(COMPANY.name)}</div><div class="q-sub">${esc(COMPANY.sub)}</div></div>
+    <div class="q-meta"><div class="q-title">${savings ? "عرض سعر مبدئي – نسخة اقتصادية" : "عرض سعر مبدئي"}</div><div>رقم العرض: <span class="ltr">${no}</span></div><div>التاريخ: ${date}</div><div>ساري حتى: ${expDate}</div></div>
+  </header>
+  <section class="q-client">
+    <div><span>العميل</span><b>${esc(name||"—")}</b></div>
+    <div><span>الموبايل</span><b><span class="ltr">${esc(phone||"—")}</span></b></div>
+    <div class="wide"><span>العنوان</span><b>${esc(addr||"—")}</b></div>
+  </section>
+  <h3>بيانات الوحدة</h3>
+  <table class="q-tbl">${rows.map(([k,v])=>`<tr><th>${k}</th><td>${esc(v)}</td></tr>`).join("")}</table>
+  <h3>السعر ونظام الدفع</h3>
+  <div class="q-price">يبدأ من <b>${money(list)}</b> جنيه <span>والرقم بيتعدل حسب الاختيارات النهائية</span></div>
+  ${(()=>{ const p=selPlan(), c=planCalc(list,p); const rows=[
+      ["نظام الدفع", p.name],
+      ...(p.disc?[["الخصم", `${p.disc}%`]]:[]),
+      ["السعر بعد الخصم", `${money(c.price)} جنيه`],
+      ...(c.down!==undefined && p.down ? [["المقدم", `${money(c.down)} جنيه (${p.down}%)`]]:[]),
+      ...(c.inst!==undefined ? [["الباقي", `${p.months} قسط شهري، القسط ${money(c.inst)} جنيه`]]:[]),
+      ...(c.each!==undefined ? [["الباقي", `${p.splits===2?"دفعتين":p.splits+" دفعات"} متساوية، الدفعة ${money(c.each)} جنيه خلال فترة التنفيذ (حوالي شهرين ونص)`]]:[])
+    ]; return `<table class="q-tbl">${rows.map(([k,v])=>`<tr><th>${k}</th><td>${v}</td></tr>`).join("")}</table>`; })()}
+  ${savings ? `<h3>بنود التوفير في النسخة دي</h3><ul class="q-notes">${savings.map(o=>`<li>${o.client}</li>`).join("")}</ul>` : ""}
+  ${(()=>{ const m = priceMult(), u = s.type==="townhouse" ? s.units : 1, r5 = x=>Math.ceil(x*m/5000)*5000;
+    const items = [["مطبخ", r5(R.kitchen[0]*u), s.kitchen], ["تأسيس تكييفات", r5(R.ac[0]*s.area*u), s.ac], ["سمارت هوم", r5(R.smart[0]*s.area*u), s.smart]];
+    const shown = items.filter(i=>i[2] || $("showOpt").checked); if(!shown.length) return "";
+    return `<h3>إضافات (سعر تقريبي)</h3><table class="q-tbl q-cost"><tr><th>البند</th><th>يبدأ من (جنيه)</th><th>الحالة</th></tr>${shown.map(([n,v,inc])=>`<tr><td>${n}</td><td>${money(v)}</td><td style="direction:rtl;text-align:right">${inc?"داخل في السعر":"اختياري"}</td></tr>`).join("")}</table>`; })()}
+  <h3>الخامات والجودة</h3>
+  <p class="q-p">${QUALITY[s.level] || QUALITY.any}</p>
+  <h3>ملاحظات</h3>
+  <ul class="q-notes">${notes.map(n=>`<li>${n}</li>`).join("")}</ul>
+  <footer class="q-foot">
+    <div>الخطوة الجاية: نحدد ميعاد معاينة مع حضرتك.</div>
+    <div>${rep?`مسؤول المبيعات: ${esc(rep)} · `:""}للتواصل: <span class="ltr">${esc(contactPhone())}</span></div>
+  </footer>`;
+}
+const ORIG_TITLE = document.title;
+// يصغّر الكوتيشن عند الطباعة لو طوله زاد عن صفحة A4 واحدة
+function fitQuote(){
+  const doc = $("quoteDoc");
+  doc.classList.add("q-measure");
+  const h = doc.getBoundingClientRect().height;
+  doc.classList.remove("q-measure");
+  const avail = 277 * 96/25.4 * 0.97;   // ارتفاع A4 بعد الهوامش، بالبكسل
+  doc.style.setProperty("--qscale", h > avail ? (avail/h).toFixed(3) : "1");
+}
+addEventListener("beforeprint", ()=>{ if(document.body.classList.contains("quote-mode")) fitQuote(); });
+$("quoteBtn").onclick = ()=>{ calc.lastArgs = []; buildQuote(); fitQuote(); document.title = calc.quoteTitle; document.body.classList.add("quote-mode"); scrollTo(0,0); };
+$("quoteBack").onclick = ()=>{ document.title = ORIG_TITLE; document.body.classList.remove("quote-mode"); };
+$("quotePrint").onclick = ()=>{ fitQuote(); try{ window.print(); }catch(e){ toast("الطباعة مش متاحة هنا."); } };
+function openQuote(st, rr, savings){ calc.lastArgs = [st, rr, savings]; buildQuote(st, rr, savings); fitQuote(); document.title = calc.quoteTitle; document.body.classList.add("quote-mode"); scrollTo(0,0); }
+// إظهار أو إخفاء الإضافات الاختيارية (بيتفتكر على الجهاز)
+try{ $("showOpt").checked = localStorage.getItem("fin-show-opt") !== "0"; }catch(e){}
+$("showOpt").addEventListener("change", ()=>{
+  try{ localStorage.setItem("fin-show-opt", $("showOpt").checked ? "1" : "0"); }catch(e){}
+  calc.fixedNo = calc.quoteNo; buildQuote(...(calc.lastArgs||[])); calc.fixedNo = null; document.title = calc.quoteTitle;
+  fitQuote();
+});
+$("saveQuote").onclick = ()=>{ if(!calc.alt){ toast("علّم بند توفير الأول."); return; } openQuote(calc.alt.s, calc.alt.r, calc.alt.items); };
+
+// ===== PDF صفحة واحدة + مشاركة واتساب =====
+async function makeQuotePdf(){
+  if(!window.html2canvas || !window.jspdf) throw new Error("libs");
+  const doc = $("quoteDoc");
+  doc.classList.add("q-capture");
+  try{
+    const canvas = await html2canvas(doc, {scale:2, backgroundColor:"#ffffff", useCORS:true, windowWidth:900});
+    const pdf = new window.jspdf.jsPDF({unit:"mm", format:"a4", orientation:"portrait"});
+    // واتساب ساعات بيعرض عنوان الملف اللي جوه الـ PDF بدل اسمه
+    pdf.setProperties({title: calc.quoteTitle, subject: "عرض سعر مبدئي", author: COMPANY.name, creator: COMPANY.name});
+    const M = 8, maxW = 210-2*M, maxH = 297-2*M, ratio = canvas.height/canvas.width;
+    let w = maxW, h = w*ratio;
+    if(h > maxH){ h = maxH; w = h/ratio; }      // دايمًا صفحة واحدة
+    pdf.addImage(canvas.toDataURL("image/jpeg", 0.92), "JPEG", (210-w)/2, M, w, h);
+    return pdf.output("blob");
+  } finally { doc.classList.remove("q-capture"); }
+}
+function greeting(){ const n = $("cName").value.trim(); return n ? `السلام عليكم ${n}،` : "السلام عليكم،"; }
+function quoteShareText(){
+  return `${greeting()}\nمرفق ${calc.quoteSavings ? "عرض السعر المبدئي (النسخة الاقتصادية)" : "عرض السعر المبدئي"} رقم ${calc.quoteNo}، والعرض ساري لحد ${calc.quoteExp}.\nلو مناسب لحضرتك، نحدد ميعاد للمعاينة.\n\n${repSig()}`;
+}
+let sending = false;
+$("quoteSend").onclick = async ()=>{
+  if(sending) return; sending = true; toast("بيجهز الـPDF...");
+  try{
+    const blob = await makeQuotePdf();
+    const fname = calc.quoteTitle + ".pdf", text = quoteShareText();
+    const file = new File([blob], fname, {type:"application/pdf"});
+    try{
+      if(navigator.canShare && navigator.canShare({files:[file]})){ await navigator.share({files:[file], text}); toast("اتبعت."); return; }
+    }catch(e){ if(e && e.name==="AbortError"){ toast(""); return; } }
+    let saved = false;
+    const dl = window.claude && window.claude.use ? await window.claude.use("downloads") : null;
+    if(dl){
+      try{ await dl.save({filename:fname, data:blob}); saved = true; }
+      catch(e){ if(e && e.code==="declined"){ toast(""); return; } }
+    }
+    if(!saved){
+      try{ const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = fname; document.body.appendChild(a); a.click(); a.remove(); saved = true; }catch(e){}
+    }
+    toast(saved ? "الملف اتحفظ. ارفقه للعميل في واتساب." : "مقدرتش أحفظ الملف هنا، استخدم «اطبع أو احفظ PDF».");
+    window.open("https://wa.me/?text="+encodeURIComponent(text), "_blank", "noopener");
+  }catch(e){ toast("مقدرتش أجهز الـPDF، استخدم «اطبع أو احفظ PDF»."); }
+  finally{ sending = false; }
+};
+
+// تعديل الأسعار بيظهر بس لما اللينك ينتهي بـ #admin
+function showAdmin(){ $("settings").hidden = location.hash!=="#admin"; }
+addEventListener("hashchange", showAdmin); showAdmin();
+buildPlansIn();
+buildSettings(); calc();
+</script>
+
+<script>
+/* ===== ربط بنظام مدار الموحد: بيملا بيانات العميل من السيستم، وزرار «سجّل في السيستم» بيبعت الكوتيشن ===== */
+(function(){
+  const H = new URLSearchParams(location.hash.slice(1));
+  const L = { t: H.get('t'), api: H.get('api'), lead: H.get('lead') || '', rep: H.get('rep') || '' };
+  if(!L.t || !L.api) return;
+  const fill = (id, v) => { if(v && $(id) && !$(id).value.trim()){ $(id).value = v; } };
+  $('cName').value = H.get('name') || $('cName').value;
+  $('cPhone').value = H.get('phone') || $('cPhone').value;
+  fill('cRep', L.rep);
+  if(H.get('area') && +H.get('area') > 0) $('area').value = H.get('area');
+  calc();
+  document.querySelector('.quote-bar').insertAdjacentHTML('afterbegin', '<button class="btn" type="button" id="sysSave" style="background:#1E2B2F;color:#fff">سجّل في السيستم</button>');
+  $('sysSave').onclick = async () => {
+    if(!calc.quoteNo){ toast('طلّع الكوتيشن الأول.'); return; }
+    const p = selPlan(), c = planCalc(calc.quoteList || calc.list, p);
+    const data = {
+      'رقم العرض': calc.quoteNo, 'التاريخ': new Date().toISOString().slice(0,10), 'كود الليد': L.lead,
+      'العميل': $('cName').value.trim(), 'الموبايل': $('cPhone').value.trim(),
+      'نوع العرض': 'كوتيشن مبدئي', 'القيمة': c.price, 'نظام الدفع': p.name,
+      'السيلز': L.rep || $('cRep').value.trim(), 'الحالة': 'مرسل',
+      'ملاحظات': (calc.quoteSavings ? 'نسخة اقتصادية. ' : '') + 'يبدأ من ' + (calc.quoteList || calc.list)
+    };
+    try {
+      await fetch(L.api, { method: 'POST', mode: 'no-cors', body: JSON.stringify({ t: L.t, action: 'quote', data }) });
+      toast('اتسجل في السيستم. حدّث صفحة الكوتيشنات عشان يظهر.');
+    } catch(e){ toast('مقدرتش أوصل للسيستم. افتح الحاسبة من السيستم تاني.'); }
+  };
+})();
+</script>
+</body>
+</html>
