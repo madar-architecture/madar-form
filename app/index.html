@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>مدار</title>
+<meta name="theme-color" content="#1B1F27">
+<meta name="robots" content="noindex">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="مدار">
+<style>
+  html, body { margin: 0; height: 100%; background: #1B1F27; overflow: hidden; }
+  body { padding-top: env(safe-area-inset-top); padding-bottom: env(safe-area-inset-bottom); box-sizing: border-box; }
+  #app { border: 0; width: 100%; height: 100%; display: block; background: #F3EFE7; }
+  #splash { position: fixed; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 18px;
+    background: #1B1F27; color: #D4A64A; font-family: system-ui, -apple-system, "Segoe UI", Tahoma, sans-serif; transition: opacity .3s; z-index: 2; }
+  #splash img { width: 96px; height: 96px; border-radius: 22px; }
+  #splash .t { font-size: 18px; font-weight: 700; }
+  #splash .s { font-size: 13px; opacity: .7; color: #fff; }
+  #off { display: none; position: fixed; inset: auto 12px 12px; padding: 10px 14px; border-radius: 10px; background: #b3261e; color: #fff;
+    font: 600 14px system-ui, Tahoma, sans-serif; text-align: center; z-index: 3; }
+</style>
+</head>
+<body>
+<div id="splash"><img src="icon-192.png" alt=""><div class="t">مدار المعمار</div><div class="s">بيحمّل...</div></div>
+<div id="off">مفيش إنترنت. السيستم محتاج نت عشان يفتح.</div>
+<iframe id="app" title="نظام مدار المعمار" allow="camera; clipboard-write"
+  src="https://script.google.com/macros/s/AKfycbzVyaOnbnEyinpUa_5svT1nuKK09C7w7WVUwGAAQ9rp1u7kq27uYpMLYINMGn-6qDCiTw/exec"></iframe>
+<script>
+  // The system itself lives in Apps Script; this page only frames it full-screen so it can be installed like an app.
+  const sp = document.getElementById('splash'), off = document.getElementById('off');
+  const hide = () => { sp.style.opacity = 0; setTimeout(() => sp.remove(), 300); };
+  document.getElementById('app').addEventListener('load', hide);
+  setTimeout(hide, 8000);
+  const net = () => { off.style.display = navigator.onLine ? 'none' : 'block'; };
+  addEventListener('online', net); addEventListener('offline', net); net();
+  if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
+</script>
+</body>
+</html>
